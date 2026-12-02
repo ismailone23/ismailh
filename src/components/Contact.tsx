@@ -22,7 +22,10 @@ export default function Contact() {
     if (result?.error) {
       setStatus({ type: "error", message: result.error });
     } else {
-      setStatus({ type: "success", message: "Message sent. I\u2019ll reply soon." });
+      setStatus({
+        type: "success",
+        message: "Message sent. I\u2019ll reply soon.",
+      });
       (e.target as HTMLFormElement).reset();
     }
 
@@ -104,7 +107,8 @@ export default function Contact() {
           </div>
 
           {status.message && (
-            <div role="status"
+            <div
+              role="status"
               className={`p-4 rounded-xl border font-body-md text-sm ${status.type === "success" ? "border-surface-stroke bg-surface-container-low text-text-primary" : "border-error/30 bg-error/10 text-error"}`}
             >
               {status.message}

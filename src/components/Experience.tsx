@@ -22,7 +22,7 @@ export default function Experience() {
       id="experience"
       aria-labelledby="experience-heading"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto">
         <h2
           id="experience-heading"
           className="font-headline-md text-headline-md text-text-primary mb-10"

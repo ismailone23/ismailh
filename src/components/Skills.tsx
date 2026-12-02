@@ -59,7 +59,7 @@ export default function Skills() {
       aria-labelledby="skills-heading"
     >
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto">
           <h2
             id="skills-heading"
             className="font-headline-md text-headline-md text-text-primary mb-4"
@@ -96,7 +96,7 @@ export default function Skills() {
       </div>
 
       <div
-        className="mt-16 md:mt-20 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+        className="mt-16 md:mt-20 overflow-hidden mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
         aria-hidden="true"
       >
         <div className="skills-marquee-track flex w-max">

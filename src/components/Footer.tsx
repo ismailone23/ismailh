@@ -15,18 +15,21 @@ export default function Footer() {
           <a
             className="text-text-muted hover:text-text-primary transition-colors duration-150 font-body-md text-sm"
             href="https://github.com/ismailone23"
+            target="_blank"
           >
             GitHub
           </a>
           <a
             className="text-text-muted hover:text-text-primary transition-colors duration-150 font-body-md text-sm"
-            href="https://www.linkedin.com/in/ismail-hossain-b475312b9"
+            href="https://www.linkedin.com/in/ismailone23/"
+            target="_blank"
           >
             LinkedIn
           </a>
           <a
             className="text-text-muted hover:text-text-primary transition-colors duration-150 font-body-md text-sm"
             href="https://x.com/ismailh_01"
+            target="_blank"
           >
             Twitter
           </a>

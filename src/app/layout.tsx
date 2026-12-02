@@ -138,6 +138,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`dark scroll-smooth ${hanken.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      data-scroll-behavior="smooth"
     >
       <body className="bg-background text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-background">
         <script

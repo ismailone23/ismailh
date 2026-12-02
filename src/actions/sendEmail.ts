@@ -24,8 +24,16 @@ export async function sendEmail(formData: FormData) {
   const contactEmail = process.env.CONTACT_EMAIL;
   const smtpPort = Number(process.env.SMTP_PORT ?? 587);
 
-  if (!smtpHost || !smtpUser || !smtpPassword || !contactEmail || !Number.isInteger(smtpPort)) {
-    return { error: "Email service is not configured yet. Please try again later." };
+  if (
+    !smtpHost ||
+    !smtpUser ||
+    !smtpPassword ||
+    !contactEmail ||
+    !Number.isInteger(smtpPort)
+  ) {
+    return {
+      error: "Email service is not configured yet. Please try again later.",
+    };
   }
 
   try {
@@ -44,7 +52,9 @@ export async function sendEmail(formData: FormData) {
       to: contactEmail,
       replyTo: email,
       subject: `New Contact Request from ${name}`,
-      html: await render(React.createElement(ContactEmailTemplate, { name, email, message })),
+      html: await render(
+        React.createElement(ContactEmailTemplate, { name, email, message }),
+      ),
     });
 
     return { success: true };

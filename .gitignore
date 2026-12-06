@@ -49,3 +49,5 @@ ontik-cv.html
 # vim swap files
 *.sw[a-p]
 .sw[a-p]
+.claude
+.opencode

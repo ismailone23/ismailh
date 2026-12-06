@@ -101,7 +101,7 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <div className="mx-auto grid w-full grid-cols-1 items-start gap-6 text-left md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-8">
+        <div className="mx-auto mt-10 md:mt-0 grid w-full grid-cols-1 items-start gap-6 text-left md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-8">
           <h2 className="w-full max-w-3xl text-balance text-2xl font-semibold leading-tight text-text-primary">
             I’m <span>Ismail</span>, a Bangladesh-based software engineer
             exploring tech and sharing my journey.

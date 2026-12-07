@@ -1,16 +1,26 @@
+import { FluidType } from "./ui/fluid-type";
+
 export default function Footer() {
   return (
-    <footer className="bg-surface-container-lowest border-t border-surface-stroke w-full">
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
-        <div className="flex items-center gap-2.5 group cursor-default">
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container border border-surface-stroke text-primary transition-colors duration-150 group-hover:bg-primary-container group-hover:text-surface-container-low">
-            <span className="brand-mark size-4" aria-hidden="true" />
-          </div>
-          <span className="font-headline-md text-lg font-medium text-text-primary">
-            ismail
-            <span className="text-text-muted font-normal">_</span>
-          </span>
+    <footer className="relative isolate w-full bg-surface-container-lowest">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-16 bg-linear-to-b from-background/80 to-transparent"
+      />
+      <div className="relative z-10 mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
+        <div className="h-36 overflow-hidden sm:h-44 md:h-52">
+          <FluidType
+            lines={["Ismail Hossain"]}
+            colors={["#244f96", "#8dccff", "#9d5344", "#e7a46d"]}
+            spill={0.12}
+            linger={1.2}
+            swirl={0.8}
+            aberration={32}
+            className="font-headline-md text-[clamp(3rem,12vw,10rem)] font-semibold tracking-[-0.04em]"
+          />
         </div>
+      </div>
+      <div className="relative z-10 mx-auto flex max-w-container-max flex-col items-center gap-6 px-margin-mobile py-12 md:flex-row md:justify-between md:px-margin-desktop">
         <div className="flex items-center gap-6">
           <a
             className="text-text-muted hover:text-text-primary transition-colors duration-150 font-body-md text-sm"
@@ -40,7 +50,7 @@ export default function Footer() {
             Email
           </a>
         </div>
-        <div className="text-text-muted font-body-md text-sm text-center md:text-right">
+        <div className="text-center font-body-md text-sm text-text-muted">
           © {new Date().getFullYear()} Ismail Hossain
         </div>
       </div>

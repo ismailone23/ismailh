@@ -19,27 +19,44 @@ const contactLinkClassName =
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    let previousScrollY = window.scrollY;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 50);
+
+      if (isMenuOpen || currentScrollY <= 50) {
+        setIsVisible(true);
+      } else if (Math.abs(currentScrollY - previousScrollY) > 8) {
+        setIsVisible(currentScrollY < previousScrollY);
+        previousScrollY = currentScrollY;
+      }
     };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isMenuOpen]);
 
   return (
     <nav
       aria-label="Main navigation"
-      className={`fixed top-0 z-50 w-full border-b transition-[background-color,border-color] duration-200 ${
+      className={`fixed top-0 z-50 w-full motion-safe:transition-[opacity,transform] motion-safe:duration-300 motion-safe:ease-in-out ${
         scrolled
-          ? "border-surface-stroke bg-background/80 backdrop-blur-xl"
-          : "border-transparent bg-transparent"
+          ? "bg-linear-to-b from-background/80 to-transparent backdrop-blur-xl"
+          : "bg-transparent"
+      } ${
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-2 opacity-0"
       }`}
+      inert={!isVisible}
       id="navbar"
     >
-      <div className="mx-auto grid h-16 max-w-container-max grid-cols-[1fr_auto] items-center px-margin-mobile md:grid-cols-[1fr_auto_1fr] md:px-margin-desktop">
+      <div className="mx-auto grid h-16 max-w-container-max grid-cols-[1fr_auto] items-center px-margin-mobile md:grid-cols-[1fr_auto_auto] md:px-margin-desktop">
         <Link
           className="group flex w-fit items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           href="/"
@@ -53,7 +70,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex md:justify-self-center">
+        <div className="hidden items-center gap-8 md:mr-8 md:flex md:justify-self-end">
           {navigationLinks.map((link) => (
             <Link
               className={navigationLinkClassName}

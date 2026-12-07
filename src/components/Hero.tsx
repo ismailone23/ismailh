@@ -101,14 +101,11 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <div className="mx-auto mt-10 md:mt-0 grid w-full grid-cols-1 items-start gap-6 text-left md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-8">
-          <h2 className="w-full max-w-3xl text-balance text-2xl font-semibold leading-tight text-text-primary">
-            I’m <span>Ismail</span>, a Bangladesh-based software engineer
-            exploring tech and sharing my journey.
-          </h2>
+        <div className="mx-auto mt-10 md:mt-0 grid w-full grid-cols-1 items-start gap-6 text-left md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-0">
+          <h2 className="text-6xl font-bold">Ismail Hossain</h2>
           <p className="w-full max-w-sm font-body-md text-body-md text-on-surface-variant">
-            I build scalable web and embedded apps while exploring emerging
-            tech.
+            I'm a software engineer building scalable web and embedded apps,
+            exploring emerging tech and sharing my journey.
           </p>
         </div>
       </div>

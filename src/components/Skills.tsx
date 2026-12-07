@@ -37,6 +37,10 @@ const skillGroups = [
       "Chrome Extensions",
     ],
   },
+  {
+    title: "DevOps & Testing",
+    skills: ["CI/CD", "GitHub Actions", "Docker", "VPS Hosting", "Nginx", "k6"],
+  },
 ];
 
 const marqueeSkills = [

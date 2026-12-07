@@ -1,17 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const hanken = Hanken_Grotesk({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-hanken",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
+  variable: "--font-bricolage",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -137,7 +131,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${hanken.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark scroll-smooth ${bricolage.variable} ${jetbrainsMono.variable}`}
       data-scroll-behavior="smooth"
     >
       <body className="bg-background text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-background">

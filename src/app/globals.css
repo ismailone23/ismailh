@@ -69,16 +69,16 @@
 
   /* Custom spacing */
   --spacing-margin-mobile: 24px;
-  --spacing-container-max: 1400px;
+  --spacing-container-max: 1920px;
   --spacing-margin-desktop: 64px;
   --spacing-gutter: 24px;
 
   /* Typography */
-  --font-display-lg-mobile: var(--font-hanken), sans-serif;
-  --font-display-lg: var(--font-hanken), sans-serif;
-  --font-headline-md: var(--font-hanken), sans-serif;
+  --font-display-lg-mobile: var(--font-family-stack);
+  --font-display-lg: var(--font-family-stack);
+  --font-headline-md: var(--font-family-stack);
   --font-label-caps: var(--font-jetbrains-mono), monospace;
-  --font-body-md: var(--font-inter), sans-serif;
+  --font-body-md: var(--font-family-stack);
 
   --text-display-lg-mobile: 48px;
   --text-display-lg-mobile--line-height: 1.1;
@@ -108,6 +108,9 @@
 /* Dark-first theme */
 :root {
   --radius: 0.625rem;
+  --font-family-primary: "Bricolage Grotesque";
+  --font-family-stack: var(--font-bricolage), var(--font-family-primary),
+    "Helvetica Neue", Arial, sans-serif;
 
   /* Shadcn */
   --background: oklch(0.145 0 0);
@@ -176,6 +179,7 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-family-stack);
   }
 }
 

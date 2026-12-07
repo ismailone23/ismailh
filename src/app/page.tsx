@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="grow pt-32 pb-24 overflow-x-hidden">
+      <main className="grow pt-32 pb-24 overflow-x-hidden ">
         <Hero />
         <Projects />
         <Skills />

@@ -102,7 +102,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="mx-auto mt-10 md:mt-0 grid w-full grid-cols-1 items-start gap-6 text-left md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-0">
-          <h2 className="text-6xl font-bold">Ismail Hossain</h2>
+          <h1 className="text-4xl md:text-6xl font-bold">Ismail Hossain</h1>
           <p className="w-full max-w-sm font-body-md text-body-md text-on-surface-variant">
             I'm a software engineer building scalable web and embedded apps,
             exploring emerging tech and sharing my journey.

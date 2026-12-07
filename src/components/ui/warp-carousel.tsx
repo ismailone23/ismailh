@@ -27,7 +27,33 @@ const CR = 10;
 const PITCH = 275; // distance between card centres
 const STAGE_W = 667;
 const STAGE_H = 246;
+const MOBILE_STAGE_W = 320;
+const MOBILE_STAGE_H = 180;
+const MOBILE_SHIFT = 40;
+const TABLET_STAGE_MIN_W = 460;
+const TABLET_START = 768;
+const WIDE_STAGE_START = 1280;
 const FLARE_START = 148;
+
+function stageDimensions(width: number) {
+  if (width < TABLET_START) {
+    return {
+      width: MOBILE_STAGE_W,
+      height: MOBILE_STAGE_H,
+      mobile: true,
+    };
+  }
+
+  const tabletProgress = Math.min(
+    (width - TABLET_START) / (WIDE_STAGE_START - TABLET_START),
+    1,
+  );
+  return {
+    width: TABLET_STAGE_MIN_W + (STAGE_W - TABLET_STAGE_MIN_W) * tabletProgress,
+    height: STAGE_H,
+    mobile: false,
+  };
+}
 
 function lensX(a: number, a1: number): number {
   const ah = FLARE_START + (Math.max(a1, FLARE_START + 40) - FLARE_START) * 0.4;
@@ -293,6 +319,7 @@ uniform float uUnit;
 uniform float uP;
 uniform float uCount;
 uniform float uBlur;
+uniform float uShift;
 out vec4 outColor;
 
 const float CW = ${CW.toFixed(1)};
@@ -300,7 +327,6 @@ const float CH = ${CH.toFixed(1)};
 const float CR = ${CR.toFixed(1)};
 const float PITCH = ${PITCH.toFixed(1)};
 const float A0 = ${FLARE_START.toFixed(1)};
-const float SHIFT = 33.0;   // the cards sit this far below the middle of the stage
 const float SEDGE = 1.535;  // vertical stretch at the edge of the screen
 
 float flare(float a, float a1){
@@ -333,7 +359,7 @@ vec4 sampleRow(float a, float sgn, float Y, float a1, float cc){
   float px = 1.0 / uUnit;
   float w = flare(a, a1);
   float S = (1.0 + (SEDGE - 1.0) * w) * (1.0 + cc * 0.015 * w);
-  float sy = (Y - SHIFT * w) / S;
+  float sy = (Y - uShift * w) / S;
   float sx = sgn * (lensX(a, a1) + cc * 3.0 * w * w);
   float fx = px * max(lensSlope(a, a1), 0.05) * (1.0 + uBlur);
   float fy = px / S * (1.0 + uBlur * 0.12);
@@ -357,7 +383,7 @@ vec4 sampleRow(float a, float sgn, float Y, float a1, float cc){
 void main(){
   vec2 fc = gl_FragCoord.xy;
   float X = (fc.x - 0.5 * uRes.x) / uUnit;
-  float Y = (fc.y - 0.5 * uRes.y) / uUnit + SHIFT;
+  float Y = (fc.y - 0.5 * uRes.y) / uUnit + uShift;
   float a = abs(X);
   float sgn = X < 0.0 ? -1.0 : 1.0;
   float a1 = 0.5 * uRes.x / uUnit;
@@ -433,7 +459,15 @@ function createGL(canvas: HTMLCanvasElement): GLState | null {
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const tex = gl.createTexture()!;
   const loc: Record<string, WebGLUniformLocation | null> = {};
-  for (const n of ["uTex", "uRes", "uUnit", "uP", "uCount", "uBlur"])
+  for (const n of [
+    "uTex",
+    "uRes",
+    "uUnit",
+    "uP",
+    "uCount",
+    "uBlur",
+    "uShift",
+  ])
     loc[n] = gl.getUniformLocation(prog, n);
   const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
   return { gl, prog, tex, loc, aniso };
@@ -556,15 +590,20 @@ export function WarpCarousel({
     let W = 0;
     let H = 0;
     let unit = 1;
+    let shift = 33;
     const resize = () => {
       const r = wrap.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const stage = stageDimensions(r.width);
       W = Math.max(2, Math.round(r.width * dpr));
       H = Math.max(2, Math.round(r.height * dpr));
       if (canvas.width !== W) canvas.width = W;
       if (canvas.height !== H) canvas.height = H;
 
-      unit = Math.min(W / STAGE_W, H / STAGE_H);
+      unit = Math.min(W / stage.width, H / stage.height);
+      shift = stage.mobile
+        ? Math.min(MOBILE_SHIFT, Math.max(0, (H / unit - CH) / 2 - 4))
+        : 33;
       const want = Math.min(1024, Math.max(256, Math.round(CW * unit * 1.25)));
       if (want !== texW) paintAll(want);
     };
@@ -586,11 +625,12 @@ export function WarpCarousel({
         gl.uniform1f(loc.uP, P);
         gl.uniform1f(loc.uCount, count);
         gl.uniform1f(loc.uBlur, blur);
+        gl.uniform1f(loc.uShift, shift);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       } else if (ctx2d) {
         ctx2d.setTransform(1, 0, 0, 1, 0, 0);
         ctx2d.clearRect(0, 0, W, H);
-        const cy = H / 2 + 33 * unit;
+        const cy = H / 2 + shift * unit;
         for (let i = Math.floor(P) - 3; i <= Math.floor(P) + 4; i++) {
           const cv = cardCanvases[((i % count) + count) % count];
           const x = W / 2 + (i - P) * PITCH * unit - (CW / 2) * unit;
@@ -704,13 +744,15 @@ export function WarpCarousel({
 
   const unitCss = () => {
     const r = wrapRef.current!.getBoundingClientRect();
-    return Math.min(r.width / STAGE_W, r.height / STAGE_H);
+    const stage = stageDimensions(r.width);
+    return Math.min(r.width / stage.width, r.height / stage.height);
   };
   const cardAt = (clientX: number) => {
     const wrap = wrapRef.current;
     if (!wrap) return -1;
     const r = wrap.getBoundingClientRect();
-    const unit = Math.min(r.width / STAGE_W, r.height / STAGE_H);
+    const stage = stageDimensions(r.width);
+    const unit = Math.min(r.width / stage.width, r.height / stage.height);
     const x = (clientX - r.left - r.width / 2) / unit;
     const sx = (x < 0 ? -1 : 1) * lensX(Math.abs(x), r.width / 2 / unit);
     const P = shown.current;

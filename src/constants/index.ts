@@ -1,77 +1,55 @@
-export const projects = [
+export type Project = {
+  title: string;
+  slug: string;
+  subtitle: string;
+  description: string;
+  overview: string;
+  contributions: { title: string; description: string }[];
+  challenges?: { title: string; description: string; solution: string }[];
+  tags: string[];
+  /** Only set when the project has an interface to show. */
+  image?: string;
+  /** One-line résumé of what the project ended up being. */
+  outcome?: { title: string; description: string };
+  link: string;
+  linkLabel: string;
+  /** Source code, when `link` points somewhere else (e.g. a live site). */
+  repo?: string;
+};
+
+export const projects: Project[] = [
   {
     title: "SiteAssist",
     slug: "siteassist",
-    subtitle:
-      "Building the administrative foundation of an AI-powered support platform.",
+    subtitle: "Admin side of an AI customer support platform.",
     description:
-      "An AI-powered customer support platform that helps businesses deploy AI agents and manage customer interactions through a centralized system.",
-
-    overview: `
-      SiteAssist is designed to help businesses manage AI-powered customer support
-      operations. As businesses scale their AI agents and customer base, they need
-      reliable administrative tools to manage users, purchases, refunds, and team
-      collaboration.
-
-      I contributed to building the administrative experience behind the platform,
-      focusing on simplifying operational workflows and establishing a structured
-      interface for managing these essential activities.
-    `,
-
+      "A platform where businesses deploy AI support agents and manage customer conversations.",
+    overview:
+      "SiteAssist is an AI customer-support platform, and my work focused on its admin tools rather than the customer-facing agent. I built workflows for managing users, purchases, refunds, and teams, plus email invitations sent through Resend.",
     contributions: [
       {
-        title: "Administrative Dashboard",
+        title: "Admin dashboard",
         description:
-          "Designed and developed interfaces for managing platform users, providing administrators with a centralized view of customer information and operations.",
+          "Built the screens for viewing and managing platform users.",
       },
       {
-        title: "Purchase & Refund Management",
+        title: "Purchases and refunds",
         description:
-          "Built management interfaces for customer purchases and refunds, making essential financial operations accessible through the admin panel.",
+          "Built the admin screens for customer purchases and refunds.",
       },
       {
-        title: "Team Collaboration",
-        description:
-          "Implemented collaboration-related administrative workflows to support team-based platform management.",
+        title: "Teams",
+        description: "Implemented the admin workflows for managing teams.",
       },
       {
-        title: "Email Invitations",
-        description:
-          "Integrated Resend to handle email invitations, supporting team onboarding and communication.",
+        title: "Email invitations",
+        description: "Added team invitations by email using Resend.",
       },
       {
-        title: "Project Foundation",
-        description:
-          "Contributed to the initial application boilerplate and project setup, helping establish the foundation for further development.",
+        title: "Project setup",
+        description: "Helped set up the initial app boilerplate.",
       },
     ],
-
-    technicalDetails: {
-      architecture:
-        "A centralized administrative interface connected to the platform's core management workflows.",
-      implementation: [
-        "Structured administrative interfaces around user and operational management.",
-        "Integrated Resend for transactional email and invitation workflows.",
-        "Helped establish the initial application boilerplate.",
-      ],
-    },
-
-    challenges: [
-      {
-        title: "Managing Multiple Administrative Workflows",
-        description:
-          "Bringing user management, purchases, refunds, and collaboration into one interface required a consistent approach to organizing different operational activities.",
-        solution:
-          "Organized the administrative experience around clearly separated management workflows while maintaining a consistent interface.",
-      },
-    ],
-
-    outcome: {
-      title: "Live Customer-Facing Product",
-      description:
-        "Contributed to the administrative foundation of a live AI-powered customer support platform.",
-    },
-
     tags: ["Admin UI", "AI Agents", "Resend"],
     image: "/siteassist-preview.svg",
     link: "https://siteassist.io/",
@@ -81,270 +59,289 @@ export const projects = [
   {
     title: "PostMind",
     slug: "postmind",
-    subtitle: "Bringing AI-assisted social media writing to mobile.",
+    subtitle: "AI writing assistant for social media, on mobile.",
     description:
-      "An AI-powered mobile writing assistant that helps creators generate social media posts, threads, and replies.",
-
-    overview: `
-      PostMind is designed to make social media content creation faster and more
-      accessible. Writing engaging posts, developing threads, and responding to
-      conversations can become repetitive and time-consuming for content creators.
-
-      The application uses AI to simplify these workflows, allowing users to
-      generate and refine content directly from their mobile devices.
-
-      I worked on the React Native application, focusing on the writing experience
-      and integrating OpenAI to power its content-generation capabilities.
-    `,
-
+      "A mobile app that generates social media posts, threads and replies.",
+    overview:
+      "PostMind helps creators write posts, threads, and replies on mobile. I built its React Native writing screens and connected them to OpenAI, with a separate generation flow for each content type. I also worked with the app's Stripe and RevenueCat payment setup.",
     contributions: [
       {
-        title: "Mobile Writing Experience",
-        description:
-          "Designed and developed the React Native interface for the core content creation experience, focusing on making writing workflows intuitive and accessible.",
+        title: "Writing interface",
+        description: "Built the React Native screens for creating content.",
       },
       {
-        title: "AI Content Generation",
-        description:
-          "Integrated OpenAI to enable AI-powered content generation directly within the mobile application.",
+        title: "OpenAI integration",
+        description: "Connected the app to OpenAI for generating text.",
       },
       {
-        title: "Post Generation",
+        title: "Posts, threads and replies",
         description:
-          "Implemented the writing workflow for generating individual social media posts based on user input.",
+          "Implemented a separate generation flow for each of the three.",
       },
       {
-        title: "Thread Generation",
-        description:
-          "Built the interface and workflow for generating connected posts, helping users develop longer-form social media content.",
-      },
-      {
-        title: "Reply Generation",
-        description:
-          "Developed functionality for generating replies, extending AI assistance beyond original content creation.",
+        title: "Payments",
+        description: "Worked with the app's Stripe and RevenueCat setup.",
       },
     ],
-
-    technicalDetails: {
-      architecture:
-        "A React Native mobile application integrating OpenAI for AI-assisted content generation, alongside dedicated monetization infrastructure.",
-      implementation: [
-        "Built the mobile writing interface using React Native.",
-        "Integrated OpenAI for generating posts, threads, and replies.",
-        "Worked with the application's monetization stack, which includes Stripe and RevenueCat.",
-      ],
-    },
-
-    challenges: [
-      {
-        title: "Making AI Writing Feel Native",
-        description:
-          "AI generation needs to fit naturally into a writing workflow rather than feel like a disconnected chatbot experience.",
-        solution:
-          "Focused on dedicated writing interfaces and content-specific generation workflows for posts, threads, and replies.",
-      },
-    ],
-
-    outcome: {
-      title: "Shipped on the App Store",
-      description:
-        "Contributed to a published iOS application bringing AI-assisted social media writing to mobile users.",
-    },
-
     tags: ["React Native", "OpenAI", "Stripe", "RevenueCat"],
     image: "/postmind-preview.svg",
     link: "https://apps.apple.com/us/app/postmind-ai-tweet-x-posts/id6473770693",
-    linkLabel: "View PostMind on the App Store",
+    linkLabel: "View on the App Store",
   },
 
   {
     title: "Sonkhipto News",
     slug: "sonkhipto-news",
-    subtitle:
-      "Automating news aggregation and making information easier to consume.",
+    subtitle: "News app with AI summaries.",
     description:
-      "A mobile news aggregation platform that combines automated content collection, AI-generated summaries, and push notifications.",
-
-    overview: `
-      Sonkhipto is built around a simple idea: staying informed should not require
-      spending hours reading lengthy news articles.
-
-      The platform collects news from external sources and presents information
-      through concise AI-generated summaries, making it easier for users to keep
-      up with current events.
-
-      I worked on the content aggregation infrastructure, developing the scraping
-      pipeline and scheduled jobs responsible for collecting and maintaining
-      updated news content. The broader product also includes a React Native
-      mobile application.
-    `,
-
+      "A mobile news app that collects articles automatically and shows short AI-generated summaries.",
+    overview:
+      "Sonkhipto gathers articles from news sites and presents short AI-generated summaries, with push notifications. I built a scheduled Next.js scraper using Cheerio, stored collected articles in PostgreSQL, and contributed to the React Native app.",
     contributions: [
       {
-        title: "News Scraping Pipeline",
+        title: "Scraper",
         description:
-          "Developed a web scraping solution using Cheerio to extract news content from external websites and prepare it for the application's content pipeline.",
+          "Built a Next.js service that uses Cheerio to pull articles from news sites.",
       },
       {
-        title: "Backend Infrastructure",
-        description:
-          "Built the scraping service using Next.js, establishing the backend foundation for collecting and processing news content.",
+        title: "Scheduled jobs",
+        description: "Set up cron jobs so scraping runs on its own.",
       },
       {
-        title: "Automated Scheduling",
-        description:
-          "Implemented scheduled cron jobs to periodically execute scraping tasks, reducing the need for manual content collection.",
+        title: "Storage",
+        description: "Stored the collected articles in PostgreSQL.",
       },
       {
-        title: "Database Integration",
-        description:
-          "Used PostgreSQL to support persistent storage for the application's collected news content.",
-      },
-      {
-        title: "Mobile Application",
-        description:
-          "Contributed to the React Native application that delivers aggregated news and AI-generated summaries to users.",
-      },
-      {
-        title: "Content Delivery",
-        description:
-          "Worked within the broader product experience that uses AI summaries and push notifications to make news consumption more convenient.",
+        title: "Mobile app",
+        description: "Contributed to the React Native app.",
       },
     ],
-
-    technicalDetails: {
-      architecture:
-        "A scheduled content aggregation pipeline connected to PostgreSQL and a React Native mobile application.",
-      implementation: [
-        "Used Cheerio to parse HTML and extract news content.",
-        "Developed the scraping service using Next.js.",
-        "Configured cron jobs for recurring content collection.",
-        "Used PostgreSQL for persistent content storage.",
-        "Connected the content infrastructure to the mobile application.",
-      ],
-    },
-
-    challenges: [
-      {
-        title: "Automating Recurring Content Collection",
-        description:
-          "Keeping a news feed updated requires recurring content collection without depending on manual execution.",
-        solution:
-          "Implemented scheduled cron jobs to automate the scraping process and maintain a recurring content collection workflow.",
-      },
-      {
-        title: "Extracting Structured Content from Websites",
-        description:
-          "News websites expose content through HTML structures that need to be parsed before the information can be stored and processed.",
-        solution:
-          "Used Cheerio to parse HTML documents and extract relevant news content for the application's pipeline.",
-      },
-    ],
-
-    outcome: {
-      title: "Shipped on the App Store",
-      description:
-        "Contributed to a published iOS news application combining automated aggregation, AI-assisted summaries, and mobile notifications.",
-    },
-
     tags: ["React Native", "Next.js", "PostgreSQL", "Cheerio"],
     image: "/sonkhipto-preview.svg",
     link: "https://apps.apple.com/us/app/sonkhipto/id6477333889",
-    linkLabel: "View Sonkhipto on the App Store",
+    linkLabel: "View on the App Store",
   },
 
   {
     title: "Tree Life Detection",
     slug: "tree-life-detection",
-    subtitle: "Connecting computer vision with a real-time robotics pipeline.",
+    subtitle: "Live tree detection from a robot's camera.",
     description:
-      "A ROS 2 and YOLO-based computer vision system designed to detect trees from live camera streams for a robotics platform.",
-
-    overview: `
-      Tree Life Detection is a computer vision project developed as part of
-      MIST Mongol Barota, a robotics initiative focused on developing autonomous
-      and intelligent robotic systems.
-
-      The project focuses on detecting trees using a deep learning model operating
-      on incoming camera frames. Instead of processing only static images, the
-      goal was to establish a continuous detection pipeline capable of receiving
-      camera data, running inference, and producing annotated visual output.
-
-      I developed the camera-to-detection pipeline, connecting ROS 2 camera
-      streams with a YOLO-based detection system.
-    `,
-
+      "A ROS 2 and YOLO pipeline that detects trees in a live camera stream.",
+    overview:
+      "Built for MIST Mongol Barota, our university robotics team, this ROS 2 pipeline detects trees from the robot's live camera. CvBridge converts ROS image messages into OpenCV frames, YOLO detects trees in each frame, and the output marks detections with bounding boxes and labels.",
     contributions: [
       {
-        title: "ROS 2 Camera Integration",
-        description:
-          "Established the communication pipeline for receiving camera image messages through ROS 2 topics.",
+        title: "Camera input",
+        description: "Subscribed to ROS 2 camera image topics.",
       },
       {
-        title: "Image Conversion",
-        description:
-          "Used CvBridge to convert ROS image messages into OpenCV-compatible image frames for further processing.",
+        title: "Image conversion",
+        description: "Used CvBridge to turn ROS messages into OpenCV frames.",
       },
       {
-        title: "Computer Vision Processing",
-        description:
-          "Integrated OpenCV into the pipeline to handle incoming image frames and prepare them for object detection.",
+        title: "Detection",
+        description: "Ran a YOLO model on each frame to find trees.",
       },
       {
-        title: "YOLO Object Detection",
-        description:
-          "Integrated a YOLO-based detection model to identify trees from incoming camera frames.",
-      },
-      {
-        title: "Detection Visualization",
-        description:
-          "Processed model predictions and generated annotated frames containing detection bounding boxes and labels.",
-      },
-      {
-        title: "Pipeline Integration",
-        description:
-          "Connected camera input, image conversion, model inference, and visualization into a continuous ROS 2 workflow.",
+        title: "Output",
+        description: "Drew bounding boxes and labels on the frames.",
       },
     ],
-
-    technicalDetails: {
-      architecture:
-        "A modular ROS 2 computer vision pipeline connecting camera image topics, CvBridge, OpenCV, and YOLO inference.",
-      implementation: [
-        "Subscribed to ROS 2 camera image topics.",
-        "Converted sensor messages into OpenCV frames using CvBridge.",
-        "Processed incoming frames with OpenCV.",
-        "Ran YOLO inference to identify tree objects.",
-        "Generated annotated visual output containing detection results.",
-      ],
-    },
-
-    challenges: [
-      {
-        title: "Connecting ROS 2 with Computer Vision",
-        description:
-          "ROS 2 camera messages and OpenCV image processing use different image representations, requiring a reliable conversion layer.",
-        solution:
-          "Used CvBridge to convert incoming ROS image messages into frames compatible with OpenCV and the detection pipeline.",
-      },
-      {
-        title: "Building a Continuous Detection Pipeline",
-        description:
-          "The system needed to process incoming camera frames continuously rather than operate as a one-time image detection script.",
-        solution:
-          "Connected camera subscriptions, image processing, YOLO inference, and visualization into a continuous processing workflow.",
-      },
-    ],
-
-    outcome: {
-      title: "Working Camera-to-Detection Pipeline",
-      description:
-        "Established a functional ROS 2 and YOLO detection pipeline, providing a foundation for integrating tree detection into the broader MIST Mongol Barota robotics system.",
-    },
-
     tags: ["ROS 2", "OpenCV", "YOLO", "Python"],
     image: "/tree-life-preview.webp",
     link: "https://github.com/ismailone23/tree_life_detection",
-    linkLabel: "Read the tree-detection architecture on GitHub",
+    linkLabel: "View on GitHub",
+  },
+
+  {
+    title: "Ticket Simulator",
+    slug: "ticket-sim",
+    subtitle: "A hobby project exploring reliable ticketing systems.",
+    description:
+      "A personal project, not a public booking service, focused on authentication, role-based access, payments, idempotency, and CI/CD.",
+    overview:
+      "Ticket Simulator is a personal hobby project, not a public ticketing service. I used a train-booking scenario to focus on authentication, role-based access control, payment workflows, idempotent operations, and CI/CD. The seat map and booking flow provide a realistic context for exercising those systems; they are not the project's main goal.",
+    contributions: [
+      {
+        title: "Seat selection",
+        description:
+          "A coach map that shows each seat as free, your pick, being paid for by someone else, or booked.",
+      },
+      {
+        title: "Seat holds",
+        description:
+          "Selected seats are held for 15 minutes during payment so they can't be double-booked.",
+      },
+      {
+        title: "Group tickets",
+        description: "One QR code boards a group of up to four passengers.",
+      },
+      {
+        title: "API",
+        description:
+          "Built the backend with Hono on Bun, in a Turborepo and pnpm monorepo with shared packages.",
+      },
+      {
+        title: "Authentication",
+        description:
+          "Email and password sign-in plus email OTP using better-auth, with Resend sending the emails.",
+      },
+      {
+        title: "Data",
+        description: "PostgreSQL with Drizzle ORM, plus Redis.",
+      },
+    ],
+    image: "/ticket_sim.gif",
+    challenges: [
+      {
+        title: "Two people picking the same seat",
+        description:
+          "Holding a seat means checking it's free and then reserving it. With a few hundred people buying at once, both checks could pass before either write landed, and one seat sold twice.",
+        solution:
+          "The hold runs in one Postgres transaction that locks the chosen rows with FOR UPDATE in a fixed seat-number order (so parallel requests can't deadlock) and re-checks they are still free. Whoever gets the lock books; everyone else gets a 409 and an updated map. A 50-user race test that fires the same three seats in opposite orders ends with exactly one winner.",
+      },
+      {
+        title: "Holding seats while the payment happens",
+        description:
+          "A hold that lives forever takes seats off sale, but a hold that ends too early lets a seat be sold while someone is still on Stripe's page. Stripe also refuses a checkout window shorter than 30 minutes.",
+        solution:
+          "Seats are held for 15 minutes, and starting payment extends the hold to 32 minutes, with the Stripe session expiring a minute before it. A cleanup job sweeps expired holds in batches using SKIP LOCKED, so it can run on every worker at once without waiting on a live checkout, frees the seats and pushes the change to watching browsers.",
+      },
+      {
+        title: "Money arriving after the hold is gone",
+        description:
+          "Networks retry, users double-click, and a webhook can land after the 32 minutes ran out and the seats were resold. Charging twice, or selling a seat twice, both have to be impossible.",
+        solution:
+          "Every hold carries an Idempotency-Key with a unique index, retried holds return the first order, and the Stripe session reuses the payment id as its idempotency key. Fulfilment is transactional: it re-validates the order, the seats and the charged amount, creates at most one ticket per order, and if the seats were released meanwhile it flags a full refund instead of booking.",
+      },
+      {
+        title: "A live seat map for everyone",
+        description:
+          "Polling a full coach map from every open tab would hammer the API exactly when it's busiest, which is during a ticket rush.",
+        solution:
+          "The map comes over SSE: one snapshot on connect, then only the seats that changed, fanned out from Postgres through Redis pub/sub with one subscriber per worker. Payloads are packed into compact arrays and hot reads are memoised in-process for a couple of seconds, so a rush of identical searches costs one query.",
+      },
+    ],
+    tags: ["Hono", "Bun", "PostgreSQL", "Redis", "Drizzle", "better-auth"],
+    link: "https://ticket-sim.ismailh.dev/",
+    linkLabel: "Visit live demo",
+    repo: "https://github.com/ismailone23/ticket-sim",
+  },
+
+  {
+    title: "Mini Shell",
+    slug: "mini-shell",
+    subtitle: "A command-line shell built from scratch.",
+    description: "A small shell written from scratch to learn how shells work.",
+    overview:
+      "Mini Shell is a small C++ command-line shell built to explore how shells run programs. It splits input on ';' and '&', uses fork to create a process, execvp to launch each program, and waitpid to wait for it to finish. Its parsing is intentionally limited, so it focuses on the core command loop rather than full shell compatibility; the Windows path is still a stub.",
+    contributions: [
+      {
+        title: "Prompt and input",
+        description:
+          "A REPL loop that reads a line, prints a prompt built from the current folder, and exits on EOF or exit.",
+      },
+      {
+        title: "Parsing",
+        description:
+          "A parser that splits a line into a command and its arguments, and a refiner that cuts it into separate commands at ; and &.",
+      },
+      {
+        title: "Execution",
+        description:
+          "Each command is run with fork and execvp, and the parent waits for it with waitpid.",
+      },
+      {
+        title: "Build",
+        description:
+          "CMake setup with C++17 filesystem and a per-platform split between Linux and Windows.",
+      },
+    ],
+    image: "/mini_shell.webp",
+    tags: ["C++", "POSIX", "CMake"],
+    link: "https://github.com/ismailone23/mini-shell",
+    linkLabel: "View on GitHub",
+  },
+
+  {
+    title: "Rover Sim",
+    slug: "rover-sim",
+    subtitle: "Simulation of our URC rover.",
+    description:
+      "A Gazebo Harmonic and ROS 2 Jazzy simulation of the team's rover, for testing autonomy and the arm before the hardware is ready.",
+    overview:
+      "A simulated version of our University Rover Challenge rover, built in Gazebo Harmonic on ROS 2 Jazzy. There were no CAD files, so the model comes from tape measurements. It has a skid-steer base, a 5-DOF arm with a gripper, a ZED-like RGB-D camera, an IMU and a noisy GPS. Every node talks through the team's topic contract, so the same logic runs on the real rover.",
+    contributions: [
+      {
+        title: "Test world",
+        description:
+          "A URC course with rocks, a 15° ramp, two 20 cm AR posts and the rock pick hammer.",
+      },
+      {
+        title: "Rover model",
+        description:
+          "A four-wheel skid-steer base, a 5-DOF arm with a two-finger gripper, and the sensors mounted in the URDF.",
+      },
+      {
+        title: "Driving",
+        description:
+          "Keyboard teleop, gamepad teleop for driving and the arm, and a RadioMaster TX16S radio. Release the button and it stops.",
+      },
+      {
+        title: "Arm IK",
+        description:
+          "Send a target point or pose in any TF frame and the arm solves for the joints, refusing poses it can't reach or that would hit the rover.",
+      },
+      {
+        title: "Terrain filter",
+        description:
+          "Turns the ZED's depth and the 2D lidar into drivable ground and obstacle points for Nav2's costmaps.",
+      },
+      {
+        title: "Autonomous mission",
+        description:
+          "Drives GPS waypoints through Nav2, finds the AR tags, and stops on sensor loss, operator takeover or E-stop.",
+      },
+      {
+        title: "Real rover path",
+        description:
+          "MAVROS and a Here3 GPS drive the same mission code on the Jetson through the same topics.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Slopes that look like walls",
+        description:
+          "Nav2's costmaps filter by height in a flat frame, so the 15° ramp reads as a wall, and the lidar sees every slope as a ring of obstacles. The rover would refuse to drive its own course.",
+        solution:
+          "I built a terrain filter that levels the ZED's depth points with the IMU's roll and pitch, then follows the ground outwards in 120 sectors and treats what sticks out of it or drops away from it as an obstacle. The lidar and ZED stay separate, so a low lidar hit can't clear a rock the lidar looks over.",
+      },
+      {
+        title: "No CAD to build from",
+        description:
+          "The rover had no CAD files, and the arm's offsets, wheel size and mass were not measured yet, so any model risked being subtly wrong and silently mis-training the autonomy.",
+        solution:
+          "The model is built from tape measurements, with every guessed number marked TODO and kept in one place: the URDF, the IK config and the controller config. The skid-steer turning is tuned through one separation multiplier instead of fudging the geometry.",
+      },
+      {
+        title: "An arm that can hit the rover",
+        description:
+          "A 5-DOF arm reaching for a point can drive itself into the deck, the antennas or the floor, and a clamped solution looks like success until it collides.",
+        solution:
+          "The IK checks joint limits, a keep-out box for the body, mast cylinders and the floor, with a 5 cm margin, and refuses the move instead of clamping it. Speed comes from a 50 Hz loop rather than message timing, and releasing the button stops the arm.",
+      },
+      {
+        title: "Autonomy that must not run away",
+        description:
+          "The same rover is test-flown by hand, so a mission that keeps driving after an operator grabs the stick, or after a sensor goes quiet, is a hardware risk on the real machine.",
+        solution:
+          "Nav2 only drives while the mission process sends a heartbeat, and a dead mission blocks it within a second. twist_mux arbitrates between teleop and Nav2, the mission stops on a 0.5 s sensor gap, and an operator command, E-stop or Ctrl-C ends it for good rather than pausing.",
+      },
+    ],
+    tags: ["ROS 2", "Gazebo", "Nav2", "RViz", "Python"],
+    image: "/rover_sim.webp",
+    link: "https://github.com/ismailone23/rover_sim",
+    linkLabel: "View on GitHub",
   },
 ];

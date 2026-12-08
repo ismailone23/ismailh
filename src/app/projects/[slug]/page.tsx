@@ -92,13 +92,13 @@ export default async function ProjectPage({ params }: Props) {
               {project.title}
             </h1>
             <div className="mb-6">
-              <h1 className="text-2xl">Overview</h1>
+              <h1 className="mb-2 text-2xl">Overview</h1>
               <p className="font-body-md text-body-md text-on-surface-variant">
                 {project.overview}
               </p>
             </div>
             <div className="mb-6">
-              <h1 className="text-2xl">What I built</h1>
+              <h1 className="mb-2 text-2xl">What I built</h1>
               <div className="space-y-2">
                 {project.contributions.map(({ title, description }, index) => (
                   <h1
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             {project.challenges && (
               <div className="mb-6">
-                <h2 className="text-2xl">Problems and solutions</h2>
+                <h2 className="mb-2 text-2xl">Problems and solutions</h2>
                 <div className="mt-4 space-y-6">
                   {project.challenges.map(
                     ({ title, description, solution }, index) => (
@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }: Props) {
 
             {project.outcome && (
               <div className="mb-6">
-                <h1 className="text-2xl">Outcome: {project.outcome.title}</h1>
+                <h1 className="mb-2 text-2xl">Outcome: {project.outcome.title}</h1>
                 <p className="font-body-md text-body-md text-on-surface-variant">
                   {project.outcome.description}
                 </p>
@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: Props) {
               {project.tags.map((tag, i) => (
                 <span
                   key={i}
-                  className="bg-surface-container-low text-on-surface-variant font-body-sm px-3 py-1 rounded-full"
+                  className="bg-surface-container-low text-on-surface-variant font-body-md text-sm px-3 py-1 rounded-full"
                 >
                   {tag}
                 </span>

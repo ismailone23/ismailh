@@ -34,7 +34,7 @@ export default function Contact() {
 
   return (
     <section
-      className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20"
+      className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-24"
       id="contact"
     >
       <motion.div

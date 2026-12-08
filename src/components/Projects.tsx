@@ -121,8 +121,8 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="w-full md:mt-40">
-      <div className="flex h-svh flex-col overflow-hidden pb-8 pt-20">
+    <section id="projects" className="w-full mt-8 md:mt-16 xl:mt-32">
+      <div className="flex flex-col overflow-hidden pb-8 pt-20 xl:h-svh">
         <header className="mx-auto flex w-full max-w-container-max shrink-0 items-center justify-between gap-4 px-margin-mobile md:gap-8 md:px-margin-desktop">
           <div className="flex items-center gap-4 md:gap-8">
             <h2 className="font-headline-md text-headline-md text-text-primary">
@@ -143,7 +143,7 @@ export default function Projects() {
           </span>
         </header>
 
-        <div className="relative min-h-0 max-h-[34svh] flex-1 md:max-h-[50svh] xl:max-h-none">
+        <div className="relative h-[34svh] min-h-0 md:h-[50svh] xl:h-auto xl:flex-1">
           <AnimatePresence initial={false}>
             <motion.h3
               key={activeProject.slug}

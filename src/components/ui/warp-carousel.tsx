@@ -264,6 +264,7 @@ function paintCard(
   card: WarpCard,
   family: string,
   img: HTMLImageElement | null,
+  pending = false,
 ) {
   const w = cv.width;
   const h = cv.height;
@@ -272,6 +273,12 @@ function paintCard(
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, w, h);
   if (img && drawCover(ctx, img, w, h)) return;
+  // image still loading: flat fill instead of the costly per-pixel mesh it would replace
+  if (pending) {
+    ctx.fillStyle = "#0d0d10";
+    ctx.fillRect(0, 0, w, h);
+    return;
+  }
 
   paintMesh(ctx, w, h, card.mesh);
   const k = w / CW;
@@ -473,6 +480,25 @@ function createGL(canvas: HTMLCanvasElement): GLState | null {
   return { gl, prog, tex, loc, aniso };
 }
 
+function uploadCard(st: GLState, cv: HTMLCanvasElement, layer: number) {
+  const { gl, tex } = st;
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+  gl.texSubImage3D(
+    gl.TEXTURE_2D_ARRAY,
+    0,
+    0,
+    0,
+    layer,
+    cv.width,
+    cv.height,
+    1,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    cv,
+  );
+  gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+}
+
 function uploadCards(st: GLState, canvases: HTMLCanvasElement[]) {
   const { gl, tex, aniso } = st;
   const w = canvases[0].width;
@@ -574,17 +600,28 @@ export function WarpCarousel({
     let visible = true;
     let blur = 0;
     const imgs: (HTMLImageElement | null)[] = cards.map(() => null);
+    const failed = new Set<number>();
+    const pending = (i: number) =>
+      !!cards[i].image && !imgs[i] && !failed.has(i);
 
     const paintAll = (w: number) => {
       cardCanvases = cards.map((card, i) => {
         const cv = document.createElement("canvas");
         cv.width = w;
         cv.height = Math.round((w * CH) / CW);
-        paintCard(cv, card, family, imgs[i]);
+        paintCard(cv, card, family, imgs[i], pending(i));
         return cv;
       });
       texW = w;
       if (gls) uploadCards(gls, cardCanvases);
+    };
+    // one image arrived: repaint and upload just that card, not all of them
+    const paintOne = (i: number) => {
+      const cv = cardCanvases[i];
+      if (!cv) return;
+      paintCard(cv, cards[i], family, imgs[i], pending(i));
+      if (gls) uploadCard(gls, cv, i);
+      draw();
     };
 
     let W = 0;
@@ -682,10 +719,12 @@ export function WarpCarousel({
       im.onload = () => {
         if (disposed) return;
         imgs[i] = im;
-        if (texW) {
-          paintAll(texW);
-          draw();
-        }
+        paintOne(i);
+      };
+      im.onerror = () => {
+        if (disposed) return;
+        failed.add(i);
+        paintOne(i);
       };
       im.src = card.image;
     });

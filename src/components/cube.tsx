@@ -6,7 +6,6 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 
 type CubeProps = {
   shuffle?: boolean;
-  fps?: number;
   className?: string;
 };
 
@@ -244,7 +243,6 @@ function buildEnvironment(renderer: THREE.WebGLRenderer) {
 
 export default function Cube({
   shuffle = true,
-  fps = 60,
   className = "relative max-w-2xl aspect-square w-full",
 }: CubeProps) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -269,6 +267,8 @@ export default function Cube({
     } catch {
       return; // no WebGL: render nothing
     }
+    // the error check reads shader logs synchronously, which defeats compileAsync
+    renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
     renderer.setPixelRatio(pixelRatio);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -295,7 +295,8 @@ export default function Cube({
     cube.add(pivot);
 
     const bodyGeo = new RoundedBoxGeometry(BODY, BODY, BODY, 2, 0.1);
-    const bodyMat = new THREE.MeshPhysicalMaterial({
+    // standard, not physical: 27 bodies use no physical-only features
+    const bodyMat = new THREE.MeshStandardMaterial({
       color: "#0b0b0d",
       metalness: 0.4,
       roughness: 0.45,
@@ -444,13 +445,15 @@ export default function Cube({
       wait = 0.25 + Math.random() * 0.5;
     };
 
-    const frameMs = 1000 / fps;
     let raf = 0;
     let lastRender = 0;
+    let ready = false;
+    let disposed = false;
+    let visible = true;
 
+    // render every vsync: a fixed fps cap judders on 75/90/144Hz screens
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      if (!dragging && now - lastRender < frameMs - 2) return; // 2ms vsync slack
       const dt = Math.min((now - lastRender) / 1000, 0.1);
       lastRender = now;
 
@@ -496,7 +499,7 @@ export default function Cube({
     };
 
     const start = () => {
-      if (raf) return;
+      if (raf || !ready || !visible) return;
       lastRender = performance.now();
       raf = requestAnimationFrame(tick);
     };
@@ -504,13 +507,24 @@ export default function Cube({
       cancelAnimationFrame(raf);
       raf = 0;
     };
-    const io = new IntersectionObserver(([e]) =>
-      e.isIntersecting ? start() : stop(),
-    );
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) start();
+      else stop();
+    });
     io.observe(mount);
-    start();
+    // compile shaders off the main thread before the first frame, so the page doesn't freeze
+    renderer
+      .compileAsync(scene, camera)
+      .catch(() => {})
+      .then(() => {
+        if (disposed) return;
+        ready = true;
+        start();
+      });
 
     return () => {
+      disposed = true;
       stop();
       ro.disconnect();
       io.disconnect();
@@ -526,7 +540,7 @@ export default function Cube({
       renderer.dispose();
       canvas.remove();
     };
-  }, [shuffle, fps]);
+  }, [shuffle]);
 
   return <div ref={mountRef} className={className} />;
 }

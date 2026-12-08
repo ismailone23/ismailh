@@ -18,7 +18,7 @@ const experience = [
 export default function Experience() {
   return (
     <section
-      className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-24 md:py-28"
+      className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-24"
       id="experience"
       aria-labelledby="experience-heading"
     >

@@ -58,7 +58,7 @@ const marqueeSkills = [
 export default function Skills() {
   return (
     <section
-      className="overflow-hidden py-24 md:py-28"
+      className="overflow-hidden py-16 md:py-24"
       id="skills"
       aria-labelledby="skills-heading"
     >
@@ -100,7 +100,7 @@ export default function Skills() {
       </div>
 
       <div
-        className="mt-16 md:mt-20 overflow-hidden mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+        className="mt-12 md:mt-16 overflow-hidden mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
         aria-hidden="true"
       >
         <div className="skills-marquee-track flex w-max">

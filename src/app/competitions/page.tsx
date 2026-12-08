@@ -11,7 +11,7 @@ export default function CompetitionsPage() {
           className="mx-auto max-w-container-max"
         >
           <h1
-            className="mb-6 font-headline-lg text-headline-lg text-text-primary"
+            className="mb-6 font-headline-md text-headline-md text-text-primary"
             id="competitions-heading"
           >
             Competitions
